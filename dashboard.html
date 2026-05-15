@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard User - Eksperika</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .dashboard-layout {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .side-nav {
+            background: var(--white);
+            padding: 2rem 1rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            height: fit-content;
+        }
+
+        .side-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 0.5rem;
+            color: #64748b;
+            transition: all 0.3s ease;
+        }
+
+        .side-link.active {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .side-link:hover:not(.active) {
+            background: var(--gray-100);
+            color: var(--primary-color);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gray-100);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+        }
+
+        .dashboard-main {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .badge-grid {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .badge-item {
+            text-align: center;
+        }
+
+        .badge-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--gray-100);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.5rem;
+            color: var(--warning);
+            border: 2px solid var(--gray-200);
+        }
+
+        .badge-circle.unlocked {
+            background: #fef3c7;
+            border-color: var(--warning);
+        }
+    </style>
+</head>
+<body style="background: #f8fafc;">
+    <nav class="navbar">
+        <div class="logo">EKSPERIKA</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="categories.html">Eksperimen</a></li>
+            <li><a href="about.html">Tentang</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+        </ul>
+        <div class="nav-auth">
+            <span style="margin-right: 1rem; font-weight: 600;">Halo, Siswa Hebat!</span>
+            <i data-lucide="user" style="vertical-align: middle;"></i>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="dashboard-layout">
+            <aside class="side-nav">
+                <a href="#" class="side-link active"><i data-lucide="layout-dashboard"></i> Ringkasan</a>
+                <a href="#" class="side-link"><i data-lucide="flask-conical"></i> Eksperimen Saya</a>
+                <a href="#" class="side-link"><i data-lucide="award"></i> Pencapaian</a>
+                <a href="#" class="side-link"><i data-lucide="settings"></i> Pengaturan</a>
+                <hr style="margin: 1rem 0; border: 0; border-top: 1px solid var(--gray-200);">
+                <a href="index.html" class="side-link" style="color: var(--danger);"><i data-lucide="log-out"></i> Keluar</a>
+            </aside>
+
+            <div class="dashboard-main">
+                <section>
+                    <h2>Ringkasan Belajar</h2>
+                    <div class="stats-grid" style="margin-top: 1rem;">
+                        <div class="stat-card">
+                            <div class="stat-icon"><i data-lucide="check-circle"></i></div>
+                            <div>
+                                <p style="font-size: 0.875rem; color: #64748b;">Selesai</p>
+                                <h3 style="font-size: 1.5rem;">12</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i data-lucide="trending-up"></i></div>
+                            <div>
+                                <p style="font-size: 0.875rem; color: #64748b;">Skor Rata-rata</p>
+                                <h3 style="font-size: 1.5rem;">85%</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i data-lucide="clock"></i></div>
+                            <div>
+                                <p style="font-size: 0.875rem; color: #64748b;">Waktu Belajar</p>
+                                <h3 style="font-size: 1.5rem;">4.5j</h3>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="card">
+                    <h3>Riwayat Praktikum Terakhir</h3>
+                    <div class="history-list" style="margin-top: 1rem;">
+                        <div class="history-item">
+                            <div>
+                                <p><strong>Hukum Archimedes</strong></p>
+                                <p style="font-size: 0.75rem; color: #64748b;">15 Mei 2026</p>
+                            </div>
+                            <div style="text-align: right;">
+                                <p style="color: var(--success); font-weight: 700;">Skor: 90/100</p>
+                                <a href="lab.html" style="font-size: 0.75rem; color: var(--primary-color);">Ulangi Simulasi</a>
+                            </div>
+                        </div>
+                        <div class="history-item">
+                            <div>
+                                <p><strong>Fotosintesis</strong></p>
+                                <p style="font-size: 0.75rem; color: #64748b;">12 Mei 2026</p>
+                            </div>
+                            <div style="text-align: right;">
+                                <p style="color: var(--success); font-weight: 700;">Skor: 100/100</p>
+                                <a href="#" style="font-size: 0.75rem; color: var(--primary-color);">Ulangi Simulasi</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Lencana Saya</h3>
+                    <div class="badge-grid">
+                        <div class="badge-item">
+                            <div class="badge-circle unlocked"><i data-lucide="zap"></i></div>
+                            <p style="font-size: 0.75rem;">Pemula Cepat</p>
+                        </div>
+                        <div class="badge-item">
+                            <div class="badge-circle unlocked"><i data-lucide="microscope"></i></div>
+                            <p style="font-size: 0.75rem;">Peneliti Muda</p>
+                        </div>
+                        <div class="badge-item">
+                            <div class="badge-circle"><i data-lucide="star"></i></div>
+                            <p style="font-size: 0.75rem; color: #94a3b8;">Sains Master</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer style="margin-top: 5rem;">
+        <div class="container">
+            <div class="footer-bottom">
+                &copy; 2026 Eksperika. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Eksperimen - Eksperika</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .quiz-container {
+            max-width: 800px;
+            margin: 3rem auto;
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+        }
+
+        .progress-container {
+            margin-bottom: 2rem;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--gray-200);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary-color);
+            width: 33%; /* Dynamic */
+            transition: width 0.3s ease;
+        }
+
+        .question-card h2 {
+            margin-bottom: 2rem;
+            font-size: 1.5rem;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .option {
+            padding: 1.25rem;
+            border: 2px solid var(--gray-200);
+            border-radius: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .option:hover {
+            border-color: var(--primary-color);
+            background: var(--gray-100);
+        }
+
+        .option.selected {
+            border-color: var(--primary-color);
+            background: #eff6ff;
+        }
+
+        .option-letter {
+            width: 30px;
+            height: 30px;
+            background: var(--gray-200);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .selected .option-letter {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .quiz-footer {
+            margin-top: 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #result-view {
+            display: none;
+            text-align: center;
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 10px solid var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: 800;
+            margin: 2rem auto;
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body style="background: var(--gray-100);">
+    <nav class="navbar">
+        <div class="logo">EKSPERIKA</div>
+        <ul class="nav-links">
+            <li><a href="lab.html">Kembali ke Lab</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <div class="quiz-container" id="quiz-view">
+            <div class="progress-container">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.875rem;">
+                    <span>Soal <span id="current-q">1</span> dari 3</span>
+                    <span id="progress-text">33% Selesai</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <h2 id="question-text">Apa yang terjadi jika massa jenis benda lebih besar dari massa jenis zat cair?</h2>
+                <div class="options-list">
+                    <div class="option" onclick="selectOption(this, 0)">
+                        <div class="option-letter">A</div>
+                        <div class="option-text">Benda akan terapung</div>
+                    </div>
+                    <div class="option" onclick="selectOption(this, 1)">
+                        <div class="option-letter">B</div>
+                        <div class="option-text">Benda akan melayang</div>
+                    </div>
+                    <div class="option" onclick="selectOption(this, 2)">
+                        <div class="option-letter">C</div>
+                        <div class="option-text">Benda akan tenggelam</div>
+                    </div>
+                    <div class="option" onclick="selectOption(this, 3)">
+                        <div class="option-letter">D</div>
+                        <div class="option-text">Benda akan menguap</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quiz-footer">
+                <p style="color: #64748b; font-size: 0.875rem;">Pilih satu jawaban yang paling tepat.</p>
+                <button class="btn btn-primary" id="next-btn" onclick="nextQuestion()" disabled>Lanjut <i data-lucide="chevron-right" style="width: 18px; vertical-align: middle;"></i></button>
+            </div>
+        </div>
+
+        <div class="quiz-container" id="result-view">
+            <i data-lucide="award" style="width: 80px; height: 80px; color: var(--warning);"></i>
+            <h1 style="margin-top: 1rem;">Luar Biasa!</h1>
+            <p>Kamu telah menyelesaikan evaluasi Hukum Archimedes.</p>
+            
+            <div class="score-circle" id="final-score">90</div>
+            
+            <p style="margin-bottom: 2rem;">Skor kamu sudah cukup untuk membuka lencana baru!</p>
+            
+            <div style="display: flex; gap: 1rem; justify-content: center;">
+                <a href="dashboard.html" class="btn btn-primary">Lihat Dashboard</a>
+                <a href="categories.html" class="btn btn-outline">Eksperimen Lain</a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+
+        let currentStep = 1;
+        const totalSteps = 3;
+        const questions = [
+            {
+                q: "Apa yang terjadi jika massa jenis benda lebih besar dari massa jenis zat cair?",
+                options: ["Benda akan terapung", "Benda akan melayang", "Benda akan tenggelam", "Benda akan menguap"],
+                correct: 2
+            },
+            {
+                q: "Besarnya gaya apung menurut Archimedes sama dengan...",
+                options: ["Berat benda di udara", "Berat zat cair yang dipindahkan", "Volume seluruh benda", "Massa benda"],
+                correct: 1
+            },
+            {
+                q: "Jika benda melayang di dalam air, maka...",
+                options: ["Fa > W", "Fa < W", "Fa = W", "Fa = 0"],
+                correct: 2
+            }
+        ];
+
+        let score = 0;
+
+        function selectOption(el, index) {
+            document.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+            el.classList.add('selected');
+            document.getElementById('next-btn').disabled = false;
+            el.dataset.selectedIndex = index;
+        }
+
+        function nextQuestion() {
+            const selected = document.querySelector('.option.selected');
+            const selectedIndex = parseInt(selected.dataset.selectedIndex);
+            
+            if (selectedIndex === questions[currentStep-1].correct) {
+                score += 33.3;
+            }
+
+            if (currentStep < totalSteps) {
+                currentStep++;
+                updateUI();
+            } else {
+                showResults();
+            }
+        }
+
+        function updateUI() {
+            const q = questions[currentStep-1];
+            document.getElementById('question-text').innerText = q.q;
+            document.getElementById('current-q').innerText = currentStep;
+            
+            const options = document.querySelectorAll('.option-text');
+            q.options.forEach((opt, i) => {
+                options[i].innerText = opt;
+            });
+
+            document.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+            document.getElementById('next-btn').disabled = true;
+
+            const progress = (currentStep / totalSteps) * 100;
+            document.getElementById('progress-fill').style.width = progress + '%';
+            document.getElementById('progress-text').innerText = Math.round(progress) + '% Selesai';
+        }
+
+        function showResults() {
+            document.getElementById('quiz-view').style.display = 'none';
+            document.getElementById('result-view').style.display = 'block';
+            document.getElementById('final-score').innerText = Math.round(score);
+            if (score > 90) score = 100; // Round up for perfect score display
+        }
+    </script>
+</body>
+</html>

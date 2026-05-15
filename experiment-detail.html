@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Eksperimen - Eksperika</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .detail-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .content-section {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+
+        .content-section h2 {
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--primary-color);
+            padding-left: 1rem;
+        }
+
+        .sidebar-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 100px;
+        }
+
+        .tool-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .tool-item {
+            background: var(--gray-100);
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            font-size: 0.875rem;
+        }
+
+        .step-list {
+            counter-reset: steps;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .step-number {
+            width: 30px;
+            height: 30px;
+            background: var(--primary-color);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">EKSPERIKA</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="categories.html">Eksperimen</a></li>
+            <li><a href="about.html">Tentang</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+        </ul>
+        <div class="nav-auth">
+            <a href="dashboard.html" class="btn btn-primary">Mulai Eksperimen</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div style="margin-top: 2rem;">
+            <a href="categories.html" style="color: var(--primary-color); display: flex; align-items: center; gap: 0.5rem;">
+                <i data-lucide="arrow-left" style="width: 18px;"></i> Kembali ke Kategori
+            </a>
+        </div>
+
+        <div class="detail-layout">
+            <div class="main-content">
+                <div class="content-section">
+                    <h1>Hukum Archimedes</h1>
+                    <p style="color: #64748b; margin-top: 0.5rem;">Bidang: Fisika | Tingkat: SMP/SMA</p>
+                    
+                    <div style="margin-top: 2rem;">
+                        <h2>Tujuan Praktikum</h2>
+                        <p>Setelah melakukan eksperimen ini, siswa diharapkan mampu:</p>
+                        <ul style="list-style: disc; padding-left: 1.5rem; margin-top: 1rem;">
+                            <li>Menjelaskan konsep gaya apung (buoyancy).</li>
+                            <li>Menghitung besarnya gaya apung berdasarkan volume benda yang tercelup.</li>
+                            <li>Memahami kondisi benda terapung, melayang, dan tenggelam.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2>Teori Singkat</h2>
+                    <p>Hukum Archimedes menyatakan bahwa sebuah benda yang dicelupkan sebagian atau seluruhnya ke dalam zat cair akan mengalami gaya ke atas (gaya apung) yang besarnya sama dengan berat zat cair yang dipindahkan oleh benda tersebut.</p>
+                    <p style="margin-top: 1rem; font-family: monospace; background: var(--gray-100); padding: 1rem; border-radius: 0.5rem; text-align: center;">
+                        Fa = ρ . g . Vcp
+                    </p>
+                </div>
+
+                <div class="content-section">
+                    <h2>Langkah Percobaan</h2>
+                    <div class="step-list">
+                        <div class="step-item">
+                            <div class="step-number">1</div>
+                            <div>Pilih benda yang ingin diuji massanya.</div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">2</div>
+                            <div>Ukur berat benda di udara menggunakan neraca pegas.</div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">3</div>
+                            <div>Celupkan benda ke dalam wadah berisi air.</div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">4</div>
+                            <div>Catat perubahan berat benda dan volume air yang naik.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="sidebar">
+                <div class="sidebar-card">
+                    <h3>Alat & Bahan Virtual</h3>
+                    <div class="tool-list">
+                        <div class="tool-item">Gelas Ukur</div>
+                        <div class="tool-item">Neraca Pegas</div>
+                        <div class="tool-item">Benda Uji</div>
+                        <div class="tool-item">Air / Minyak</div>
+                    </div>
+                    
+                    <div style="margin-top: 2rem;">
+                        <p style="font-size: 0.875rem; color: #64748b; margin-bottom: 1rem;">Sudah siap memulai simulasi?</p>
+                        <a href="lab.html" class="btn btn-primary" style="display: block; text-align: center;">Mulai Simulasi</a>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer style="margin-top: 5rem;">
+        <div class="container">
+            <div class="footer-bottom">
+                &copy; 2026 Eksperika. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

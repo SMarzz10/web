@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Lab - Eksperika</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .lab-container {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 2rem;
+            height: calc(100vh - 100px);
+            padding: 1rem 0;
+        }
+
+        .simulation-area {
+            background: #e2e8f0;
+            border-radius: 1rem;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .beaker {
+            width: 300px;
+            height: 400px;
+            border: 5px solid #94a3b8;
+            border-top: none;
+            border-radius: 0 0 20px 20px;
+            position: relative;
+            background: rgba(255, 255, 255, 0.3);
+            overflow: hidden;
+        }
+
+        .water {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60%; /* This will be dynamic */
+            background: rgba(56, 189, 248, 0.6);
+            transition: height 0.5s ease;
+        }
+
+        .object {
+            width: 80px;
+            height: 80px;
+            background: #475569;
+            position: absolute;
+            top: 50px; /* Dynamic */
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 8px;
+            transition: top 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.75rem;
+        }
+
+        .lab-sidebar {
+            background: var(--white);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            overflow-y: auto;
+        }
+
+        .control-group {
+            border-bottom: 1px solid var(--gray-200);
+            padding-bottom: 1rem;
+        }
+
+        .control-group label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .slider {
+            width: 100%;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-box {
+            background: var(--secondary-color);
+            color: var(--white);
+            padding: 1rem;
+            border-radius: 0.5rem;
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .result-val {
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+    </style>
+</head>
+<body style="background: #f1f5f9;">
+    <nav class="navbar" style="padding: 0.75rem 5%;">
+        <div class="logo">EKSPERIKA LAB</div>
+        <ul class="nav-links">
+            <li><a href="categories.html">Keluar Simulasi</a></li>
+        </ul>
+        <div class="nav-auth">
+            <a href="quiz.html" class="btn btn-primary">Selesai & Ambil Quiz</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="lab-container">
+            <div class="simulation-area">
+                <!-- Visual simulation of Archimedes' Principle -->
+                <div class="beaker">
+                    <div class="water" id="liquid"></div>
+                    <div class="object" id="obj">
+                        <span id="obj-mass-label">1kg</span>
+                    </div>
+                </div>
+                
+                <div style="position: absolute; top: 20px; left: 20px; background: white; padding: 10px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                    <p><strong>Observasi:</strong></p>
+                    <p id="observation-text">Benda terapung di permukaan.</p>
+                </div>
+            </div>
+
+            <aside class="lab-sidebar">
+                <div class="control-group">
+                    <h3>Kontrol Parameter</h3>
+                    <p style="font-size: 0.75rem; color: #64748b; margin-bottom: 1rem;">Ubah variabel untuk melihat perubahan.</p>
+                    
+                    <label>Massa Benda (kg)</label>
+                    <input type="range" min="0.5" max="5" step="0.1" value="1" class="slider" id="mass-input">
+                    <div style="display: flex; justify-content: space-between; font-size: 0.75rem;">
+                        <span>0.5kg</span>
+                        <span id="mass-val">1.0kg</span>
+                        <span>5kg</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>Jenis Cairan</label>
+                    <select class="btn btn-outline" style="width: 100%;" id="liquid-type">
+                        <option value="1000">Air (1000 kg/m³)</option>
+                        <option value="800">Minyak (800 kg/m³)</option>
+                        <option value="1260">Gliserin (1260 kg/m³)</option>
+                        <option value="13600">Raksa (13600 kg/m³)</option>
+                    </select>
+                </div>
+
+                <div class="result-box">
+                    <h4>Hasil Perhitungan</h4>
+                    <div class="result-row" style="margin-top: 1rem;">
+                        <span>Berat di Udara (Wu)</span>
+                        <span class="result-val" id="weight-air">10 N</span>
+                    </div>
+                    <div class="result-row">
+                        <span>Gaya Apung (Fa)</span>
+                        <span class="result-val" id="buoyancy-force">10 N</span>
+                    </div>
+                    <div class="result-row">
+                        <span>Berat di Cairan (Wc)</span>
+                        <span class="result-val" id="weight-liquid">0 N</span>
+                    </div>
+                </div>
+
+                <div style="margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <button class="btn btn-outline" onclick="resetSim()">Reset</button>
+                    <button class="btn btn-primary" onclick="runSim()">Jalankan</button>
+                </div>
+
+                <div style="background: var(--gray-100); padding: 1rem; border-radius: 0.5rem; font-size: 0.8125rem;">
+                    <p><strong>Petunjuk:</strong> Geser slider massa untuk mengubah berat benda. Pilih jenis cairan untuk mengubah massa jenis (ρ).</p>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+
+        const massInput = document.getElementById('mass-input');
+        const liquidSelect = document.getElementById('liquid-type');
+        const massValLabel = document.getElementById('mass-val');
+        const objMassLabel = document.getElementById('obj-mass-label');
+        const weightAirLabel = document.getElementById('weight-air');
+        const buoyancyLabel = document.getElementById('buoyancy-force');
+        const weightLiquidLabel = document.getElementById('weight-liquid');
+        const observationText = document.getElementById('observation-text');
+        
+        const obj = document.getElementById('obj');
+        const liquid = document.getElementById('liquid');
+
+        const g = 10; // gravity
+        const objVolume = 0.002; // 2 Liters = 0.002 m3 (Fixed for simplicity)
+
+        function updateSimulation() {
+            const mass = parseFloat(massInput.value);
+            const rhoLiquid = parseFloat(liquidSelect.value);
+            
+            massValLabel.innerText = mass.toFixed(1) + 'kg';
+            objMassLabel.innerText = mass.toFixed(1) + 'kg';
+            
+            const weightAir = mass * g;
+            const maxBuoyancy = rhoLiquid * g * objVolume;
+            
+            let buoyancy, weightLiquid, status, topPos, waterHeight;
+
+            if (weightAir <= maxBuoyancy) {
+                // Floating
+                buoyancy = weightAir;
+                weightLiquid = 0;
+                status = "Benda terapung di permukaan.";
+                topPos = 240 - (weightAir / maxBuoyancy) * 40; // visual adjustment
+                waterHeight = 60 + (weightAir / maxBuoyancy) * 5;
+            } else {
+                // Sinking
+                buoyancy = maxBuoyancy;
+                weightLiquid = weightAir - buoyancy;
+                status = "Benda tenggelam ke dasar.";
+                topPos = 320;
+                waterHeight = 65;
+            }
+
+            weightAirLabel.innerText = weightAir.toFixed(1) + ' N';
+            buoyancyLabel.innerText = buoyancy.toFixed(1) + ' N';
+            weightLiquidLabel.innerText = weightLiquid.toFixed(1) + ' N';
+            observationText.innerText = status;
+
+            // Animate object
+            obj.style.top = topPos + 'px';
+            liquid.style.height = waterHeight + '%';
+        }
+
+        massInput.addEventListener('input', updateSimulation);
+        liquidSelect.addEventListener('change', updateSimulation);
+
+        function resetSim() {
+            massInput.value = 1;
+            liquidSelect.value = 1000;
+            updateSimulation();
+        }
+
+        function runSim() {
+            // Add a little bounce or delay effect
+            obj.style.transition = 'top 1s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+            updateSimulation();
+            setTimeout(() => {
+                obj.style.transition = 'top 0.5s ease';
+            }, 1000);
+        }
+
+        // Init
+        updateSimulation();
+    </script>
+</body>
+</html>
